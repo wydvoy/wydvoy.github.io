@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Marlon (wydvoy)</title>
+    <meta
+      name="description"
+      content="Marlon, software engineer. I build across the full stack, mostly in TypeScript and Rust."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#beb2e2" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#122033" />
+    <link rel="canonical" href="https://wydvoy.github.io/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="wydvoy.github.io" />
+    <meta property="og:url" content="https://wydvoy.github.io/" />
+    <meta property="og:title" content="Marlon (wydvoy)" />
+    <meta
+      property="og:description"
+      content="Software engineer. I build across the full stack, mostly in TypeScript and Rust."
+    />
+    <meta property="og:image" content="https://wydvoy.github.io/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Marlon, software engineer, under an ASCII sunset sky" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.png" />
+    <script>
+      let saved = null;
+      try {
+        saved = localStorage.getItem("theme");
+      } catch {}
+      document.documentElement.dataset.theme =
+        saved === "light" || saved === "dark"
+          ? saved
+          : matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light";
+    </script>
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <div class="sky" aria-hidden="true">
+      <div class="sky-frame">
+        <div class="sky-reveal">
+          <canvas></canvas>
+          <div class="sky-still"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page">
+      <header class="top rise" style="--i: 0">
+        <a class="mark" href="/" aria-label="wydvoy">wydvoy</a>
+        <div class="themes" role="group" aria-label="Theme">
+          <button type="button" data-theme="light" aria-pressed="false">light</button>
+          <button type="button" data-theme="dark" aria-pressed="false">dark</button>
+        </div>
+      </header>
+
+      <main>
+        <section class="me rise" style="--i: 1">
+          <canvas class="planet" aria-hidden="true"></canvas>
+          <div>
+            <h1>Marlon</h1>
+            <p>Software Engineer</p>
+          </div>
+        </section>
+
+        <p class="rise" style="--i: 2">
+          I'm
+          <span class="age-box"
+            ><button type="button" class="age" aria-describedby="age-tip">21</button
+            ><span class="tip" id="age-tip" role="tooltip"></span
+          ></span>
+          and I build across the full stack: mobile apps, web interfaces, automation bots, backend
+          systems, scrapers and AI pipelines. Mostly in <span data-logo="typescript"></span>TypeScript
+          and <span data-logo="rust"></span>Rust, sometimes C# and Python.
+        </p>
+        <p class="rise" style="--i: 3">
+          You can find me on <a href="https://github.com/wydvoy">GitHub</a>.
+        </p>
+
+        <section class="list" aria-labelledby="apprenticeship">
+          <h2 id="apprenticeship" class="rise" style="--i: 4">Apprenticeship</h2>
+          <details class="rise" style="--i: 5">
+            <summary>
+              <span class="name">Fachinformatiker</span><span class="lead" aria-hidden="true"></span
+              ><span class="tag" id="training-year">year 2 of 3</span>
+            </summary>
+            <div class="more">
+              <p>
+                A three-year Ausbildung, Germany's dual apprenticeship, split between a company and
+                Berufsschule. Officially I'm training in systems integration, which is what school
+                covers: networks, servers, Linux and IT security. At work I mostly write software.
+              </p>
+              <p class="stack">Fachinformatiker für Systemintegration, since August 2025</p>
+            </div>
+          </details>
+        </section>
+
+        <section class="list" aria-labelledby="projects">
+          <h2 id="projects" class="rise" style="--i: 6">Projects</h2>
+          <details class="rise" style="--i: 7">
+            <summary>
+              <span class="name">captureflow</span><span class="lead" aria-hidden="true"></span
+              ><span class="tag">audio pipeline</span>
+            </summary>
+            <div class="more">
+              <p>
+                A local pipeline that listens to the mic, keeps only speech and turns planning
+                sessions into structured project notes.
+              </p>
+              <p class="stack">Python, silero-vad, faster-whisper, FastAPI, Claude</p>
+            </div>
+          </details>
+          <details class="rise" style="--i: 8">
+            <summary>
+              <span class="name">shopbot</span><span class="lead" aria-hidden="true"></span
+              ><span class="tag">telegram commerce</span>
+            </summary>
+            <div class="more">
+              <p>
+                A Telegram storefront bot with a Fastify API and a Radix admin dashboard in one pnpm
+                monorepo. Takes Bitcoin payments.
+              </p>
+              <p class="stack">grammY, Fastify, React, Radix UI, Turborepo, bitcoinjs-lib</p>
+            </div>
+          </details>
+          <details class="rise" style="--i: 9">
+            <summary>
+              <span class="name">rember</span><span class="lead" aria-hidden="true"></span
+              ><span class="tag">habits and debts</span>
+            </summary>
+            <div class="more">
+              <p>
+                A private iOS app for daily habits and informal debts between friends. No streaks,
+                no gamification.
+              </p>
+              <p class="stack">Expo, Expo Router, Zustand, Reanimated</p>
+            </div>
+          </details>
+          <details class="rise" style="--i: 10">
+            <summary>
+              <span class="name">the-irreverent</span><span class="lead" aria-hidden="true"></span
+              ><span class="tag">expense splitting</span>
+            </summary>
+            <div class="more">
+              <p>Bill splitting and group debts for iOS, with realtime sync and full i18n.</p>
+              <p class="stack">Expo, NativeWind, Supabase, i18next</p>
+            </div>
+          </details>
+          <details class="rise" style="--i: 11">
+            <summary>
+              <span class="name">polybot</span><span class="lead" aria-hidden="true"></span
+              ><span class="tag">prediction markets</span>
+            </summary>
+            <div class="more">
+              <p>
+                Streams Polymarket order books over WebSocket and runs conditional strategies with
+                position sizing.
+              </p>
+              <p class="stack">TypeScript, Polymarket CLOB, ethers.js, Vitest</p>
+            </div>
+          </details>
+          <details class="rise" style="--i: 12">
+            <summary>
+              <span class="name">smoketable</span><span class="lead" aria-hidden="true"></span
+              ><span class="tag">web app</span>
+            </summary>
+            <div class="more">
+              <p>A full-stack Next.js app on Supabase with server-side auth.</p>
+              <p class="stack">Next.js, Supabase, shadcn/ui, Framer Motion</p>
+            </div>
+          </details>
+        </section>
+
+        <section class="list" aria-labelledby="public">
+          <h2 id="public" class="rise" style="--i: 13">On GitHub</h2>
+          <a class="row rise" style="--i: 14" href="https://github.com/wydvoy/fishing-resort-map">
+            <span class="name">fishing-resort-map</span><span class="lead" aria-hidden="true"></span
+            ><span class="tag">fish spawn map</span>
+          </a>
+          <a class="row rise" style="--i: 15" href="https://github.com/wydvoy/HideDiscordSidebar">
+            <span class="name">HideDiscordSidebar</span><span class="lead" aria-hidden="true"></span
+            ><span class="tag">discord fix</span>
+          </a>
+        </section>
+      </main>
+
+      <aside class="story rise" style="--i: 17" aria-labelledby="story">
+        <h2 id="story">Timeline</h2>
+        <pre class="screen" aria-hidden="true"></pre>
+        <p class="caption" aria-hidden="true"></p>
+        <ol>
+          <li>
+            <button type="button" aria-describedby="beat-pc"><span>2017</span>first computer</button>
+            <p id="beat-pc" hidden>My first computer, at twelve. Everything below started here.</p>
+            <pre hidden>
+ .---------------.
+ |  >_           |
+ |               |
+ '-------.-------'
+      ___|___</pre>
+          </li>
+          <li>
+            <button type="button" aria-describedby="beat-git"><span>2019</span>first repo</button>
+            <p id="beat-git" hidden>Made a GitHub account and pushed hello-world.</p>
+            <pre hidden>
+ $ git init hello-world
+ Initialized empty Git
+ repository
+ $ git push</pre>
+          </li>
+          <li>
+            <button type="button" aria-describedby="beat-sneakers"><span>2021</span>sneaker bots</button>
+            <p id="beat-sneakers" hidden>
+              Sneaker reselling got me building checkout bots and automations. I even botted a bot
+              release to land a Sniper AIO license.
+            </p>
+            <pre hidden>
+ [task 07] size 10
+   monitoring ....
+   carted      0.42s
+   checked out  [ok]</pre>
+          </li>
+          <li>
+            <button type="button" aria-describedby="beat-nft"><span>2021</span>NFTs and reverse engineering</button>
+            <p id="beat-nft" hidden>
+              Mint bots, automations and a lot of reverse engineering. Found a bug in
+              worldwideweb_3's minigames that let any score through, by tampering with requests in
+              Burp.
+            </p>
+            <pre hidden>
+ > mint --fast
+   pending   0x3f..a9
+   minted    #4821
+ > score = 99999</pre>
+          </li>
+          <li>
+            <button type="button" aria-describedby="beat-bloom"><span>2025</span>stream overlay for Bloom</button>
+            <p id="beat-bloom" hidden>
+              A stream overlay with live balance and PnL, built as a collab with Bloom.
+            </p>
+            <pre hidden>
+ .--------------------.
+ | BALANCE      PNL   |
+ | 3019.3     +235.0  |
+ '--------------------'
+   live on stream</pre>
+          </li>
+          <li>
+            <button type="button" aria-describedby="beat-ausbildung"><span>2025</span>Ausbildung</button>
+            <p id="beat-ausbildung" hidden>
+              Started my apprenticeship as Fachinformatiker für Systemintegration.
+            </p>
+            <pre hidden>
+  ______________
+ | [==] [==]  o |
+ | [==] [==]  o |
+ |______________|
+   ~ $ code .</pre>
+          </li>
+          <li>
+            <button type="button" aria-describedby="beat-now"><span>2026</span>now</button>
+            <p id="beat-now" hidden>This site, side projects, and a few things hidden in it.</p>
+            <pre hidden>
+     .-~~~~~-.
+   .'  .  .   '.
+   '-.,_____,.-'
+     ( (  ) )
+      ) )( (</pre>
+          </li>
+        </ol>
+      </aside>
+
+      <footer class="rise" style="--i: 18">
+        Sky by <a href="https://github.com/unvalley/ascii-sky">unvalley</a>
+      </footer>
+    </div>
+  </body>
+</html>
