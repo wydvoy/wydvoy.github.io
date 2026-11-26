@@ -104,74 +104,86 @@
           <h2 id="projects" class="rise" style="--i: 6">Projects</h2>
           <details class="rise" style="--i: 7">
             <summary>
+              <span class="name">field inspection app</span><span class="lead" aria-hidden="true"></span
+              ><span class="tag">work · mobile</span>
+            </summary>
+            <div class="more">
+              <p>
+                An offline-first app for recording damage on site with questionnaires, photos and floor plans. It syncs to a backend that builds the reports and sends them back to case handlers.
+              </p>
+              <p class="stack">.NET MAUI, ASP.NET Core, EF Core, SQLite, SignalR, OpenTelemetry</p>
+            </div>
+          </details>
+          <details class="rise" style="--i: 8">
+            <summary>
+              <span class="name">scheduling platform</span><span class="lead" aria-hidden="true"></span
+              ><span class="tag">work · web</span>
+            </summary>
+            <div class="more">
+              <p>
+                Appointment and resource scheduling for a whole company. A background worker keeps absences and appointments in sync with the ERP and the mail server.
+              </p>
+              <p class="stack">Blazor Server, .NET 8, Syncfusion, Entra ID, SignalR, Quartz</p>
+            </div>
+          </details>
+          <details class="rise" style="--i: 9">
+            <summary>
+              <span class="name">print router</span><span class="lead" aria-hidden="true"></span
+              ><span class="tag">work · service</span>
+            </summary>
+            <div class="more">
+              <p>
+                Sends order documents from an ERP database to the printers on six packing lines, watches the printers over SNMP and shows their status in a browser dashboard. It replaces a pile of old scripts.
+              </p>
+              <p class="stack">.NET 10, Blazor Server, EF Core, Firebird, SharpSnmpLib, xUnit</p>
+            </div>
+          </details>
+          <details class="rise" style="--i: 10">
+            <summary>
+              <span class="name">e-invoice intake</span><span class="lead" aria-hidden="true"></span
+              ><span class="tag">work · pipeline</span>
+            </summary>
+            <div class="more">
+              <p>
+                Picks e-invoices (XRechnung) out of incoming mail, processes the PDF and XML attachments and hands them to a document system, with a web UI to review everything.
+              </p>
+              <p class="stack">ASP.NET Core, EF Core, MailKit, iText, Quartz, pdf.js</p>
+            </div>
+          </details>
+          <details class="rise" style="--i: 11">
+            <summary>
+              <span class="name">docket</span><span class="lead" aria-hidden="true"></span
+              ><span class="tag">desktop app</span>
+            </summary>
+            <div class="more">
+              <p>
+                A Windows workbench for running AI coding agents against issues: an issue board synced with the git host, a worktree per session, line comments on diffs, an editor with split panes and a gate before anything gets pushed.
+              </p>
+              <p class="stack">Tauri 2, Rust, SvelteKit, TypeScript, CodeMirror 6</p>
+            </div>
+          </details>
+          <details class="rise" style="--i: 12">
+            <summary>
+              <span class="name">spritradar</span><span class="lead" aria-hidden="true"></span
+              ><span class="tag">fuel prices</span>
+            </summary>
+            <div class="more">
+              <p>
+                Live fuel prices nearby, with a detour cost calculator, price alerts and a hint for the best time to fill up.
+              </p>
+              <p class="stack">Next.js, React, TypeScript, Tailwind</p>
+            </div>
+          </details>
+          <details class="rise" style="--i: 13">
+            <summary>
               <span class="name">captureflow</span><span class="lead" aria-hidden="true"></span
               ><span class="tag">audio pipeline</span>
             </summary>
             <div class="more">
               <p>
-                A local pipeline that listens to the mic, keeps only speech and turns planning
-                sessions into structured project notes.
+                A local pipeline that listens to the mic, keeps only speech and turns planning sessions into structured project notes.
               </p>
               <p class="stack">Python, silero-vad, faster-whisper, FastAPI, Claude</p>
-            </div>
-          </details>
-          <details class="rise" style="--i: 8">
-            <summary>
-              <span class="name">shopbot</span><span class="lead" aria-hidden="true"></span
-              ><span class="tag">telegram commerce</span>
-            </summary>
-            <div class="more">
-              <p>
-                A Telegram storefront bot with a Fastify API and a Radix admin dashboard in one pnpm
-                monorepo. Takes Bitcoin payments.
-              </p>
-              <p class="stack">grammY, Fastify, React, Radix UI, Turborepo, bitcoinjs-lib</p>
-            </div>
-          </details>
-          <details class="rise" style="--i: 9">
-            <summary>
-              <span class="name">rember</span><span class="lead" aria-hidden="true"></span
-              ><span class="tag">habits and debts</span>
-            </summary>
-            <div class="more">
-              <p>
-                A private iOS app for daily habits and informal debts between friends. No streaks,
-                no gamification.
-              </p>
-              <p class="stack">Expo, Expo Router, Zustand, Reanimated</p>
-            </div>
-          </details>
-          <details class="rise" style="--i: 10">
-            <summary>
-              <span class="name">the-irreverent</span><span class="lead" aria-hidden="true"></span
-              ><span class="tag">expense splitting</span>
-            </summary>
-            <div class="more">
-              <p>Bill splitting and group debts for iOS, with realtime sync and full i18n.</p>
-              <p class="stack">Expo, NativeWind, Supabase, i18next</p>
-            </div>
-          </details>
-          <details class="rise" style="--i: 11">
-            <summary>
-              <span class="name">polybot</span><span class="lead" aria-hidden="true"></span
-              ><span class="tag">prediction markets</span>
-            </summary>
-            <div class="more">
-              <p>
-                Streams Polymarket order books over WebSocket and runs conditional strategies with
-                position sizing.
-              </p>
-              <p class="stack">TypeScript, Polymarket CLOB, ethers.js, Vitest</p>
-            </div>
-          </details>
-          <details class="rise" style="--i: 12">
-            <summary>
-              <span class="name">smoketable</span><span class="lead" aria-hidden="true"></span
-              ><span class="tag">web app</span>
-            </summary>
-            <div class="more">
-              <p>A full-stack Next.js app on Supabase with server-side auth.</p>
-              <p class="stack">Next.js, Supabase, shadcn/ui, Framer Motion</p>
             </div>
           </details>
         </section>
@@ -186,6 +198,12 @@
             <span class="name">HideDiscordSidebar</span><span class="lead" aria-hidden="true"></span
             ><span class="tag">discord fix</span>
           </a>
+        </section>
+        <section class="list contributions" aria-labelledby="contributed" hidden>
+          <h2 id="contributed" class="rise" style="--i: 16">Contributed to</h2>
+          <div class="heat-months rise" style="--i: 16" aria-hidden="true"></div>
+          <div class="heat rise" style="--i: 16" role="img"></div>
+          <p class="heat-total rise" style="--i: 16"></p>
         </section>
       </main>
 

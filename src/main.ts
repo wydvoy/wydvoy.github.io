@@ -3,6 +3,7 @@ import "@fontsource-variable/geist-mono";
 import "./style.css";
 import { one } from "./dom.ts";
 import { initWake } from "./jelly/wake.ts";
+import { initContributions } from "./page/contributions.ts";
 import { playIntro } from "./page/intro.ts";
 import { initLeaders } from "./page/leaders.ts";
 import { initProfile } from "./page/profile.ts";
@@ -27,3 +28,5 @@ initLeaders(still);
 initTimeline(still);
 playIntro(still);
 initWake(planetCanvas, planet, still);
+// the section stays hidden if GitHub is unreachable or rate limited
+initContributions(still).catch(() => undefined);

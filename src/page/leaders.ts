@@ -26,10 +26,14 @@ const gust = (lead: HTMLElement, still: MediaQueryList): void => {
   requestAnimationFrame(frame);
 };
 
+export const addLeader = (lead: HTMLElement, still: MediaQueryList): void => {
+  lead.textContent = DOTS;
+  lead.parentElement?.addEventListener("pointerenter", () => gust(lead, still));
+  lead.parentElement?.addEventListener("focus", () => gust(lead, still));
+};
+
 export const initLeaders = (still: MediaQueryList): void => {
   for (const lead of document.querySelectorAll<HTMLElement>(".lead")) {
-    lead.textContent = DOTS;
-    lead.parentElement?.addEventListener("pointerenter", () => gust(lead, still));
-    lead.parentElement?.addEventListener("focus", () => gust(lead, still));
+    addLeader(lead, still);
   }
 };

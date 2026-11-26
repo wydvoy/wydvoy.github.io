@@ -124,11 +124,9 @@ export type Wake = Readonly<{
   still: boolean;
   // share of tonight's moon that is lit, 0 to 1
   moonlight: number;
-  // where the jelly appears if it didn't come out of the planet, and how big it was there
-  from?: Readonly<{ x: number; y: number; size: number }>;
 }>;
 
-export const enterAnomaly = ({ planet, requested, dark, still, moonlight, from }: Wake): void => {
+export const enterAnomaly = ({ planet, requested, dark, still, moonlight }: Wake): void => {
   if (document.querySelector(".anomaly-canvas")) {
     return;
   }
@@ -209,7 +207,7 @@ export const enterAnomaly = ({ planet, requested, dark, still, moonlight, from }
   // it grows a little with every visit and every meal, up to 30% bigger
   const growth = 1 + Math.min(0.3, memory.wakes * 0.02 + memory.fed * 0.002);
   const size = Math.max(64, Math.min(150, Math.min(innerWidth, innerHeight) * 0.16)) * growth;
-  const start = (from ? from.size : scene.home.radius) / size;
+  const start = scene.home.radius / size;
   const specks: Speck[] = [];
   const pops: Pop[] = [];
   const jelly = still
@@ -219,7 +217,7 @@ export const enterAnomaly = ({ planet, requested, dark, still, moonlight, from }
         size,
         1,
       )
-    : createJelly(from ? from.x : scene.home.x, from ? from.y : scene.home.y, size, start);
+    : createJelly(scene.home.x, scene.home.y, size, start);
   settle(jelly, scene.fluid, GRID);
   let clock = 0;
   let open = still ? 1 : 0;

@@ -325,6 +325,98 @@ summary:hover .lead,
   color: var(--muted);
 }
 
+/* repo names can be long, they give way before the counts do */
+.contributions .name {
+  flex-shrink: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bar {
+  flex: none;
+  font: 0.8125rem / 1 var(--mono);
+  color: var(--accent);
+  letter-spacing: 0.2em;
+}
+
+.heat-months,
+.heat {
+  display: grid;
+  grid-template-columns: repeat(53, minmax(0, 1fr));
+  gap: 3px;
+}
+
+.heat-months {
+  overflow: hidden;
+  margin-top: 0.4rem;
+  font: 0.6875rem / 1 var(--mono);
+  color: var(--muted);
+}
+
+.heat-months span {
+  grid-row: 1;
+  white-space: nowrap;
+}
+
+@media (max-width: 30rem) {
+  .heat-months span:nth-child(even) {
+    visibility: hidden;
+  }
+}
+
+.heat {
+  grid-template-rows: repeat(7, 1fr);
+  grid-auto-flow: column;
+  margin: 0.4rem 0 0.5rem;
+}
+
+.heat i {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.85;
+  scale: 0.9;
+  transition:
+    scale 0.25s var(--ease-out),
+    opacity 0.25s;
+}
+
+.heat i[data-level="0"] {
+  background: var(--faint);
+  opacity: 0.6;
+  scale: 0.35;
+}
+
+.heat i[data-level="1"] {
+  scale: 0.5;
+}
+
+.heat i[data-level="2"] {
+  scale: 0.65;
+}
+
+.heat i[data-level="3"] {
+  scale: 0.8;
+}
+
+.heat i:hover,
+.heat i[data-lit] {
+  scale: 1.3;
+  opacity: 1;
+}
+
+.heat[data-focus] i:not([data-lit]) {
+  opacity: 0.2;
+}
+
+.heat-total {
+  margin: 0 0 0.6rem;
+  font: 0.75rem / 1.4 var(--mono);
+  color: var(--muted);
+}
+
 details::details-content {
   block-size: 0;
   overflow-y: clip;
@@ -492,6 +584,11 @@ footer {
 @media (prefers-reduced-motion: no-preference) {
   .rise {
     animation: rise 0.9s var(--ease-out) calc(0.15s + var(--i, 0) * 0.07s) both;
+  }
+
+  /* the year fills in left to right when it shows up */
+  .heat i {
+    animation: rise 0.6s var(--ease-out) calc(var(--column) * 12ms) both;
   }
 
   details[open] .more {

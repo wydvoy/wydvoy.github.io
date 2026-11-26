@@ -1,6 +1,6 @@
 import { createFluid, type Flow, step } from "./fluid.ts";
 import { GLYPHS } from "./glyphs.ts";
-import { createJelly, drawJelly, settle, stepJelly, touches } from "./jelly.ts";
+import { type Chain, createJelly, drawJelly, type Jelly, poke, stepJelly, touches } from "./jelly.ts";
 import { paintFor } from "./paints.ts";
 
 const SIZE = 54;
@@ -17,15 +17,38 @@ const INK = Array.from(GLYPHS, (glyph) => (glyph === " " ? 0 : (FAINT[glyph] ?? 
 // if anything ever holds it on screen, it still goes away
 const LONGEST_SECONDS = 60;
 
+// the strands are posed rather than simulated, at this size the simulation reads as jitter
+const drape = (jelly: Jelly): void => {
+  const r = jelly.size * jelly.scale;
+  const down = jelly.heading + Math.PI;
+  const nx = -Math.sin(jelly.heading);
+  const ny = Math.cos(jelly.heading);
+  const pose = (chains: readonly Chain[], splay: number, sway: number, speed: number): void => {
+    chains.forEach(({ x, y }, s) => {
+      const length = Math.hypot(x[1] - x[0], y[1] - y[0]);
+      const side = ((x[0] - jelly.x) * nx + (y[0] - jelly.y) * ny) / r;
+      // each contraction fans them out a little
+      const fan = side * splay * (1 + 0.6 * jelly.squeeze);
+      for (let j = 1; j < x.length; j += 1) {
+        const t = j / (x.length - 1);
+        const angle = down + fan * (1 - 0.4 * t) + sway * t * Math.sin(jelly.clock * speed - j * 0.7 + s * 1.3);
+        x[j] = x[j - 1] + Math.cos(angle) * length;
+        y[j] = y[j - 1] + Math.sin(angle) * length;
+      }
+    });
+  };
+  pose(jelly.fringe, 0.3, 0.22, 1.6);
+  pose(jelly.arms, 1.8, 0.35, 1.1);
+};
+
 export type Sight = Readonly<{
   frame: HTMLElement;
   dark: () => boolean;
   moonlight: number;
-  wake: (from: { x: number; y: number; size: number }) => void;
 }>;
 
-// a small jelly drifts once across the sky; clicking it wakes the big one from that spot
-export const sight = ({ frame, dark, moonlight, wake }: Sight): void => {
+// a small jelly drifts once across the sky and bolts if you poke it
+export const sight = ({ frame, dark, moonlight }: Sight): void => {
   const width = frame.clientWidth;
   const height = frame.clientHeight;
   const ctx = document.createElement("canvas").getContext("2d");
@@ -61,7 +84,6 @@ export const sight = ({ frame, dark, moonlight, wake }: Sight): void => {
   const jelly = createJelly(leftward ? width + out : -out, lane, SIZE, 1);
   // at this size the strands are what make it read as a jelly, so they get longer than on the big one
   jelly.strands = 1.8;
-  settle(jelly, fluid, GRID);
   const ahead = leftward ? -1 : 1;
 
   const listening = new AbortController();
@@ -69,6 +91,7 @@ export const sight = ({ frame, dark, moonlight, wake }: Sight): void => {
   let raf = 0;
   let last = performance.now();
   let pointing = false;
+  let fled = false;
   const stop = (): void => {
     cancelAnimationFrame(raf);
     listening.abort();
@@ -86,20 +109,19 @@ export const sight = ({ frame, dark, moonlight, wake }: Sight): void => {
     raf = requestAnimationFrame(frameStep);
     const dt = Math.min(1 / 30, Math.max(0, (now - last) / 1000));
     last = now;
-    // it pulses upward with a slow sway and sinks back toward its lane between pulses
-    stepJelly(jelly, dt, { x: jelly.x + Math.sin(jelly.clock * 0.4) * 60, y: jelly.y - 400, urge: 0.3 }, fluid, GRID);
-    jelly.vy += (lane - jelly.y) * 0.8 * dt;
-    // in a current the water travels with the jelly, so the whole animal shifts and the strands hang instead of dragging
-    const shift = ahead * WIND * (1 + 0.15 * Math.sin(jelly.clock * 0.27)) * dt;
-    jelly.x += shift;
-    for (const { x, px } of [...jelly.fringe, ...jelly.arms]) {
-      for (let i = 0; i < x.length; i += 1) {
-        x[i] += shift;
-        px[i] += shift;
-      }
+    // in a current the water travels with the jelly, so the whole animal shifts instead of being pushed through it
+    jelly.x += ahead * WIND * (1 + 0.15 * Math.sin(jelly.clock * 0.27)) * dt;
+    if (fled) {
+      stepJelly(jelly, dt, { x: jelly.x + Math.cos(jelly.flee) * 400, y: jelly.y + Math.sin(jelly.flee) * 400, urge: 1 }, fluid, GRID);
+    } else {
+      // it pulses upward with a slow sway and sinks back toward its lane between pulses
+      stepJelly(jelly, dt, { x: jelly.x + Math.sin(jelly.clock * 0.4) * 60, y: jelly.y - 400, urge: 0.3 }, fluid, GRID);
+      jelly.vy += (lane - jelly.y) * 0.8 * dt;
     }
+    drape(jelly);
     step(fluid, dt, FLOW);
-    const gone = leftward ? jelly.x < -out : jelly.x > width + out;
+    const off = jelly.x < -out || jelly.x > width + out || jelly.y < -out || jelly.y > height + out;
+    const gone = fled ? off : leftward ? jelly.x < -out : jelly.x > width + out;
     if (gone || jelly.clock > LONGEST_SECONDS) {
       stop();
       return;
@@ -166,8 +188,11 @@ export const sight = ({ frame, dark, moonlight, wake }: Sight): void => {
       }
       const { x, y } = local(e);
       if (touches(jelly, x, y)) {
-        stop();
-        wake({ x: e.clientX, y: e.clientY, size: SIZE });
+        // keeps the sky from rippling under it
+        e.stopPropagation();
+        // pretend the poke came from below on the clicked side, so it always bolts upward, bell first
+        poke(jelly, jelly.x + Math.sign(x - jelly.x) * SIZE * 0.5, jelly.y + SIZE);
+        fled = true;
       }
     },
     { signal },

@@ -15,7 +15,7 @@ npm run dev
 
 ## Layout
 
-- `src/page/` theme switch, profile details, timeline and the intro
+- `src/page/` theme switch, profile details, GitHub contributions, timeline and the intro
 - `src/planet/` the dithered planet avatar and tonight's moon phase
 - `src/jelly/` the moon jelly: body, water, colours and its trips through the sky
 - `src/anomaly/` the full-screen mode it lives in

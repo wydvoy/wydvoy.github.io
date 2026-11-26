@@ -5,10 +5,8 @@ import type { Planet } from "../planet/planet.ts";
 import { SKY_HEIGHT } from "../sky/index.ts";
 import { recall } from "./memory.ts";
 
-type From = Readonly<{ x: number; y: number; size: number }>;
-
 export const initWake = (planetCanvas: HTMLCanvasElement, planet: Planet, still: MediaQueryList): void => {
-  const wake = async (requested: string | null, from?: From): Promise<void> => {
+  const wake = async (requested: string | null): Promise<void> => {
     const { enterAnomaly } = await import("../anomaly/index.ts");
     enterAnomaly({
       planet: planetCanvas,
@@ -16,12 +14,11 @@ export const initWake = (planetCanvas: HTMLCanvasElement, planet: Planet, still:
       dark: currentTheme() === "dark",
       still: still.matches,
       moonlight: moonAt(new Date()).lit,
-      from,
     });
   };
   // a tab left open across a deploy asks for a chunk that no longer exists, a reload gets the new one
-  const wakeOrReload = (from?: From): void => {
-    wake(null, from).catch(() => location.reload());
+  const wakeOrReload = (): void => {
+    wake(null).catch(() => location.reload());
   };
 
   // three quick clicks on the planet wake it up
@@ -74,7 +71,6 @@ export const initWake = (planetCanvas: HTMLCanvasElement, planet: Planet, still:
             frame: one<HTMLElement>(".sky-frame"),
             dark: () => currentTheme() === "dark",
             moonlight: moonAt(new Date()).lit,
-            wake: wakeOrReload,
           }),
         )
         .catch(() => undefined);
